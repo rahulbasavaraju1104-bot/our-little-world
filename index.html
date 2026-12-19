@@ -2,210 +2,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little World ❤️</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Little World ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
-<section class="welcome" id="welcome">
-  <div class="panda">🐼</div>
-  <p class="eyebrow">A LITTLE WORLD MADE WITH LOVE</p>
-  <h1>Welcome, My Love.</h1>
-  <p>I made something special for you. A little place filled with our memories, my feelings and our dreams.</p>
-  <button onclick="enterWorld()">Enter Our World ❤️</button>
-  <small>Made especially for you · New Year 2027</small>
-</section>
+  <!-- WELCOME SCREEN -->
+  <section class="welcome" id="welcome">
+    <div class="stars">✦　♡　✦</div>
 
-<main id="main" style="display:none">
+    <div class="panda-scene">
+      <div class="panda">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="face">
+          <div class="eye left-eye"></div>
+          <div class="eye right-eye"></div>
+          <div class="cheek left-cheek"></div>
+          <div class="cheek right-cheek"></div>
+          <div class="nose"></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="panda-body"></div>
+        <div class="paw left-paw">♡</div>
+        <div class="paw right-paw">♡</div>
+      </div>
+    </div>
 
-<section class="section hero">
-  <p class="eyebrow">CHAPTERS OF US</p>
-  <h1>Our Little World 🐼❤️</h1>
-  <p>A story written by two hearts.</p>
-  <div class="line"></div>
-  Some stories begin before we even understand what love means. Ours is one of those stories.
-</section>
+    <p class="eyebrow">A LITTLE WORLD MADE WITH LOVE</p>
+    <h1>Welcome,<br>My Love.</h1>
+    <p class="welcome-text">
+      A little surprise, a thousand memories,
+      and one heart that has so much to tell you.
+    </p>
 
-<section class="section">
-  <p class="chapter">CHAPTER 01</p>
-  <h2>Where It All Began</h2>
-  <div class="photo">📷 Our childhood memory</div>
-  <div class="card">
-    <p>I first liked you when we were in 3rd standard. During the Prathibha Karanji events in 4th standard, you came to know that I liked you.</p>
-    <p>Life took us in different directions, and we lost contact for years. But some feelings quietly stay in our hearts.</p>
-    <p>Then came our 2nd PUC final exams. We found each other again, got in touch and slowly started talking as friends.</p>
-    <p class="highlight">Who knew a little school-time feeling would become such a beautiful part of our lives? ❤️</p>
+    <button id="enterButton" class="gold-button">
+      Enter Our Little World ♡
+    </button>
+    <p class="tiny-note">A special New Year surprise · 2027</p>
+  </section>
+
+  <!-- MAIN WEBSITE -->
+  <main id="main" class="hidden">
+
+    <header class="hero" id="home">
+      <p class="eyebrow">CHAPTERS OF US</p>
+      <h1>Our Little World</h1>
+      <p class="subtitle">A story written by two hearts.</p>
+      <div class="gold-line"></div>
+      <p class="hero-text">
+        Some stories begin before we even understand
+        what love means. Ours is one of those stories.
+      </p>
+      <span class="hero-heart">♡</span>
+    </header>
+
+    <section class="section" id="beginning">
+      <p class="chapter">CHAPTER 01</p>
+      <h2>Where It All Began</h2>
+      <div class="memory-photo">Our childhood memory ♡</div>
+      <div class="paper">
+        <p>I first liked you when we were in 3rd standard. During the Prathibha Karanji events in 4th standard, you came to know that I liked you.</p>
+        <p>Life took us in different directions, and we lost contact for years. But some feelings quietly stay in our hearts.</p>
+        <p>Then came our 2nd PUC final exams. We found each other again, got in touch and slowly started talking as friends.</p>
+        <p class="special-line">Who knew a little school-time feeling would become such a beautiful part of our lives? ❤️</p>
+      </div>
+    </section>
+
+    <section class="section" id="memory">
+      <p class="chapter">CHAPTER 02</p>
+      <h2>The Day My Dream Felt Real</h2>
+      <div class="memory-photo">17 October 2026 · A day to remember</div>
+      <div class="paper">
+        <p>On 2 October 2025, I proposed to you. Within a week, you accepted. That became one of the happiest moments of my life.</p>
+        <p>Like every relationship, we also had misunderstandings and difficult moments. But we kept finding our way back to each other.</p>
+        <p>Then came 17 October 2026 — my sister's birthday. The day before, I visited your home and asked your mother to send you to the birthday party.</p>
+        <p>On the birthday, I came to pick you up in the car. You were sitting beside me, looking so beautiful in your dress.</p>
+        <p>While driving, I kept thinking, "Is this really happening? Is this moment real?"</p>
+        <p>At the signal, I held your hand near the gear. For a moment, it felt like I was holding my whole world. That simple car ride and our conversation became a memory I will never forget.</p>
+        <p>At the party, I introduced you to everyone as my best friend. But inside my heart, I had already imagined a beautiful future with you.</p>
+        <p class="special-line">Everyone knew you as my best friend that day, but my heart knew how special you already were to me. ❤️</p>
+      </div>
+    </section>
+
+    <section class="section" id="love">
+      <p class="chapter">CHAPTER 03</p>
+      <h2>How Much Do I Love You?</h2>
+      <div class="paper center">
+        <div class="little-heart">♡</div>
+        <p>I may not always find the perfect words to explain my love. But I want to show it through the way I care for you, listen to you, respect you and stand beside you.</p>
+        <p>I don't expect us to be perfect. I just want us to keep understanding each other, learning together and choosing kindness even on difficult days.</p>
+        <p class="special-line">I want my love to be something you feel safe and happy in.</p>
+      </div>
+    </section>
+
+    <section class="section" id="special">
+      <p class="chapter">CHAPTER 04</p>
+      <h2>Why You Are So Special</h2>
+      <p class="section-intro">Tap each little memory to open it ♡</p>
+
+      <div class="reveal">
+        <h3>Your beautiful smile</h3>
+        <p>Your smile has a way of making even ordinary days feel beautiful.</p>
+      </div>
+      <div class="reveal">
+        <h3>Your little habits</h3>
+        <p>Even the smallest things you do become special memories for me.</p>
+      </div>
+      <div class="reveal">
+        <h3>Your way of talking</h3>
+        <p>I could listen to you talk and still wish the conversation never ended.</p>
+      </div>
+      <div class="reveal">
+        <h3>Your kindness</h3>
+        <p>The beautiful heart behind your smile is one of the reasons you are special to me.</p>
+      </div>
+      <div class="reveal">
+        <h3>Your presence</h3>
+        <p>Even a simple moment feels special when you are beside me.</p>
+      </div>
+      <div class="reveal">
+        <h3>Simply being YOU</h3>
+        <p>I don't need you to be anyone else. Being yourself is already enough.</p>
+      </div>
+    </section>
+
+    <section class="section" id="missme">
+      <p class="chapter">CHAPTER 05</p>
+      <h2>Whenever You Miss Me</h2>
+      <p class="section-intro">A few little answers from my heart ♡</p>
+
+      <div class="reveal">
+        <h3>How much do you love me?</h3>
+        <p>More than I can explain in one message. I want to show you through my everyday actions, care and respect.</p>
+      </div>
+      <div class="reveal">
+        <h3>What is your favourite memory?</h3>
+        <p>17 October 2026. That beautiful car ride, you sitting beside me and holding your hand at the signal. I will always remember that moment.</p>
+      </div>
+      <div class="reveal">
+        <h3>What do you see in our future?</h3>
+        <p>I see two people growing together, supporting each other's dreams and creating beautiful memories.</p>
+      </div>
+      <div class="reveal">
+        <h3>What if we fight?</h3>
+        <p>I want us to talk, understand each other and never let pride become bigger than our relationship.</p>
+      </div>
+      <div class="reveal">
+        <h3>What should I never forget?</h3>
+        <p>You are loved, valued, respected and appreciated. Never doubt your worth.</p>
+      </div>
+    </section>
+
+    <section class="section" id="promises">
+      <p class="chapter">CHAPTER 06</p>
+      <h2>12 Little Promises</h2>
+      <div class="promise-list">
+        <div>01 · I will respect you and your feelings.</div>
+        <div>02 · I will listen before judging.</div>
+        <div>03 · I will support your dreams.</div>
+        <div>04 · I will be honest with you.</div>
+        <div>05 · I will be patient during difficult times.</div>
+        <div>06 · I will communicate instead of assuming.</div>
+        <div>07 · I will celebrate your happiness.</div>
+        <div>08 · I will care about the little things.</div>
+        <div>09 · I will admit when I am wrong.</div>
+        <div>10 · I will make time for us.</div>
+        <div>11 · I will encourage you to be yourself.</div>
+        <div>12 · I will keep choosing understanding and kindness.</div>
+      </div>
+    </section>
+
+    <section class="section center" id="newyear">
+      <p class="chapter">A NEW CHAPTER</p>
+      <h2>Our 2027</h2>
+      <div class="paper">
+        <p>In 2027, I hope we understand each other even better.</p>
+        <p>I hope we communicate openly, trust each other and celebrate each other's achievements.</p>
+        <p>I want us to travel, laugh, try new things and make memories that we will talk about years later.</p>
+        <p>When life gets difficult, I hope we face it with patience, respect and teamwork.</p>
+        <p class="special-line">Let's make this year beautiful, together. ❤️</p>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="section" id="feedback">
+      <p class="chapter">A LITTLE QUESTION FOR YOU</p>
+      <h2>Now It's Your Turn, My Love</h2>
+      <div class="paper feedback-paper">
+        <label for="feeling">How did you feel after seeing this website? 💗</label>
+        <textarea id="feeling" placeholder="Tell me what your heart feels..."></textarea>
+
+        <label for="favourite">Which part was your favourite? 🌷</label>
+        <textarea id="favourite" placeholder="Your favourite memory or chapter..."></textarea>
+
+        <label for="together">What is one thing you want us to do together in 2027? 🐼</label>
+        <textarea id="together" placeholder="Something you dream of doing together..."></textarea>
+
+        <label for="understand">Is there anything you want me to understand better? 💌</label>
+        <textarea id="understand" placeholder="You can tell me honestly..."></textarea>
+
+        <button class="gold-button" id="sendFeedback">Send My Thoughts ♡</button>
+        <p class="tiny-note">Your answers will be shared with your chosen app, such as WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- FINAL GIFT -->
+    <section class="section center" id="gift">
+      <p class="chapter">ONE LAST LITTLE SURPRISE</p>
+      <h2>A Gift For You</h2>
+      <div class="gift-box" id="giftBox">
+        <div class="gift-icon">🎁</div>
+        <p>There is one last message waiting for you...</p>
+        <button class="gold-button" id="openGift">Open Your Gift ♡</button>
+      </div>
+
+      <div class="paper hidden" id="giftMessage">
+        <div class="little-heart">🐼♡</div>
+        <h2>My Favourite Person</h2>
+        <p>Once I wished to sit beside you. On 17 October 2026, I got to hold your hand. And today, my biggest wish is to keep walking beside you, with love, respect and understanding.</p>
+        <p class="special-line">This website has an ending, but my love for you isn't a story I want to finish.</p>
+        <h2>Happy New Year 2027, My Love! ❤️</h2>
+        <p>If I could choose one little world to live in, I would choose the one where you and I are together. 🐼</p>
+      </div>
+    </section>
+
+    <footer>
+      Made with love, just for you. 🐼❤️
+      <p>Our Little World · 2027</p>
+    </footer>
+  </main>
+
+  <!-- FLOATING PANDA GUIDE -->
+  <div class="panda-guide hidden" id="pandaGuide">
+    <button class="panda-button" id="pandaButton" aria-label="Open story menu">
+      <span class="mini-panda">🐼</span>
+      <span class="panda-sparkle">♡</span>
+    </button>
+
+    <nav class="panda-menu hidden" id="pandaMenu">
+      <p class="menu-title">Where shall we go? ♡</p>
+      <a href="#home">Our little world</a>
+      <a href="#beginning">01 · Our beginning</a>
+      <a href="#memory">02 · Our memory</a>
+      <a href="#love">03 · My love</a>
+      <a href="#special">04 · Why you're special</a>
+      <a href="#missme">05 · Whenever you miss me</a>
+      <a href="#promises">06 · My promises</a>
+      <a href="#newyear">Our 2027</a>
+      <a href="#feedback">Your thoughts</a>
+      <a href="#gift">Your final gift</a>
+    </nav>
   </div>
-</section>
-
-<section class="section">
-  <p class="chapter">CHAPTER 02</p>
-  <h2>The Day My Dream Felt Real</h2>
-  <div class="photo">📷 Our special memory</div>
-  <div class="card">
-    <p>On 2 October 2025, I proposed to you. Within a week, you accepted. That became one of the happiest moments of my life.</p>
-    <p>Like every relationship, we also had misunderstandings and difficult moments. But we kept finding our way back to each other.</p>
-    <p>Then came 17 October 2026 — my sister's birthday. The day before, I visited your home and asked your mother to send you to the birthday party.</p>
-    <p>On the birthday, I came to pick you up in the car. You were sitting beside me, looking so beautiful in your dress.</p>
-    <p>While driving, I kept thinking, "Is this really happening? Is this moment real?"</p>
-    <p>At the signal, I held your hand near the gear. For a moment, it felt like I was holding my whole world. That simple car ride and our conversation became a memory I will never forget.</p>
-    <p>At the party, I introduced you to everyone as my best friend. But inside my heart, I had already imagined a beautiful future with you.</p>
-    <p class="highlight">Everyone knew you as my best friend that day, but my heart knew how special you already were to me. ❤️</p>
-  </div>
-</section>
-
-<section class="section">
-  <p class="chapter">CHAPTER 03</p>
-  <h2>How Much Do I Love You?</h2>
-  <div class="card center">
-    <div class="panda">🐼💗</div>
-    <p>I may not always find the perfect words to explain my love. But I want to show it through the way I care for you, listen to you, respect you and stand beside you.</p>
-    <p>I don't expect us to be perfect. I just want us to keep understanding each other, learning together and choosing kindness even on difficult days.</p>
-    <p class="highlight">I want my love to be something you feel safe and happy in.</p>
-  </div>
-</section>
-
-<section class="section">
-  <p class="chapter">CHAPTER 04</p>
-  <h2>Why You Are So Special To Me</h2>
-  <p>Tap each card to discover why ❤️</p>
-
-  <div class="reveal" onclick="reveal(this)">
-    <h3>Your beautiful smile 💗</h3>
-    <p>Your smile has a way of making even ordinary days feel beautiful.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>Your little habits 🌸</h3>
-    <p>Even the smallest things you do become special memories for me.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>Your way of talking 💕</h3>
-    <p>I could listen to you talk and still wish the conversation never ended.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>Your kindness ❤️</h3>
-    <p>The beautiful heart behind your smile is one of the reasons you are special to me.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>Your presence 🥹</h3>
-    <p>Even a simple moment feels special when you are beside me.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>Simply being YOU 🐼</h3>
-    <p>I don't need you to be anyone else. Being yourself is already enough.</p>
-  </div>
-</section>
-
-<section class="section">
-  <p class="chapter">CHAPTER 05</p>
-  <h2>Whenever You Miss Me 💌</h2>
-
-  <div class="reveal" onclick="reveal(this)">
-    <h3>How much do you love me? ❤️</h3>
-    <p>More than I can explain in one message. I want to show you through my everyday actions, care and respect.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>What is your favourite memory with me? 🚗</h3>
-    <p>17 October 2026. That beautiful car ride, you sitting beside me and holding your hand at the signal. I will always remember that moment.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>What do you see in our future? 💍</h3>
-    <p>I see two people growing together, supporting each other's dreams and creating beautiful memories.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>What if we fight? 🥺</h3>
-    <p>I want us to talk, understand each other and never let pride become bigger than our relationship.</p>
-  </div>
-  <div class="reveal" onclick="reveal(this)">
-    <h3>What should I never forget? 💗</h3>
-    <p>You are loved, valued, respected and appreciated. Never doubt your worth.</p>
-  </div>
-</section>
-
-<section class="section">
-  <p class="chapter">CHAPTER 06</p>
-  <h2>12 Little Promises</h2>
-  <div class="promises">
-    <div>01 — I will respect you and your feelings.</div>
-    <div>02 — I will listen before judging.</div>
-    <div>03 — I will support your dreams.</div>
-    <div>04 — I will be honest with you.</div>
-    <div>05 — I will be patient during difficult times.</div>
-    <div>06 — I will communicate instead of assuming.</div>
-    <div>07 — I will celebrate your happiness.</div>
-    <div>08 — I will care about the little things.</div>
-    <div>09 — I will admit when I am wrong.</div>
-    <div>10 — I will make time for us.</div>
-    <div>11 — I will encourage you to be yourself.</div>
-    <div>12 — I will keep choosing understanding and kindness.</div>
-  </div>
-</section>
-
-<section class="section center">
-  <p class="chapter">A NEW CHAPTER</p>
-  <h2>Our 2027 🐼</h2>
-  <div class="card">
-    <p>In 2027, I hope we understand each other even better.</p>
-    <p>I hope we communicate openly, trust each other and celebrate each other's achievements.</p>
-    <p>I want us to travel, laugh, try new things and make memories that we will talk about years later.</p>
-    <p>When life gets difficult, I hope we face it with patience, respect and teamwork.</p>
-    <p class="highlight">Let's make this year beautiful, together. ❤️</p>
-  </div>
-</section>
-
-<section class="section">
-  <p class="chapter">A LITTLE QUESTION FOR YOU</p>
-  <h2>Now It's Your Turn, My Love!</h2>
-  <div class="card">
-    <p>💗 How did you feel after seeing this website?</p>
-    <p>🌷 Which part was your favourite?</p>
-    <p>🐼 What is one thing you want us to do together in 2027?</p>
-    <p>💌 Is there anything you want me to understand better?</p>
-    <a class="button-link" href="YOUR_GOOGLE_FORM_LINK" target="_blank">Share Your Feelings ❤️</a>
-  </div>
-</section>
-
-<section class="section center">
-  <p class="chapter">ONE LAST LITTLE SURPRISE</p>
-  <h2>A Gift For You 🎁</h2>
-  <button onclick="openGift()" id="giftButton">Open Your Gift 🐼</button>
-
-  <div id="giftMessage" class="card" style="display:none">
-    <div class="panda">🐼💗</div>
-    <h2>My Favourite Person</h2>
-    <p>Once I wished to sit beside you. On 17 October 2026, I got to hold your hand. And today, my biggest wish is to keep walking beside you, with love, respect and understanding.</p>
-    <p class="highlight">This website has an ending, but my love for you isn't a story I want to finish.</p>
-    <h2>Happy New Year 2027, My Love! ❤️</h2>
-    <p>If I could choose one little world to live in, I would choose the one where you and I are together. 🐼</p>
-  </div>
-</section>
-
-<footer>Made with love, just for you. 🐼❤️<br>Our Little World · 2027</footer>
-
-</main>
-
-<script>
-function enterWorld() {
-  document.getElementById("welcome").style.display = "none";
-  document.getElementById("main").style.display = "block";
-  window.scrollTo(0, 0);
-}
-
-function reveal(card) {
-  const wasOpen = card.classList.contains("open");
-  document.querySelectorAll(".reveal").forEach(item => {
-    item.classList.remove("open");
-  });
-  if (!wasOpen) card.classList.add("open");
-}
-
-function openGift() {
-  document.getElementById("giftMessage").style.display = "block";
-  document.getElementById("giftButton").style.display = "none";
-}
-</script>
 
 </body>
 </html>
