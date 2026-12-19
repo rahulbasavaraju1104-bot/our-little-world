@@ -1,8 +1,4 @@
 
-// =====================================
-// OUR LITTLE WORLD — INTERACTIONS
-// =====================================
-
 document.addEventListener("DOMContentLoaded", function () {
 
   const welcome = document.getElementById("welcome");
@@ -13,219 +9,90 @@ document.addEventListener("DOMContentLoaded", function () {
   const pandaButton = document.getElementById("pandaButton");
   const pandaMenu = document.getElementById("pandaMenu");
 
-  const openGiftButton = document.getElementById("openGift");
-  const giftMessage = document.getElementById("giftMessage");
-
-  const sendFeedbackButton = document.getElementById("sendFeedback");
-
-
-  // 1. ENTER OUR LITTLE WORLD
-
-  enterButton.addEventListener("click", function () {
-    welcome.classList.add("hidden");
+  // ENTER WEBSITE
+  enterButton.onclick = function () {
+    welcome.style.display = "none";
     main.classList.remove("hidden");
-    pandaGuide.classList.remove("hidden");
+    main.style.display = "block";
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+    // Force all chapters to be visible
+    document.querySelectorAll(".hero, .section").forEach(function (section) {
+      section.style.display = "block";
+      section.style.visibility = "visible";
+      section.style.opacity = "1";
+      section.style.transform = "none";
     });
 
-    revealSections();
-  });
+    pandaGuide.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  };
 
-
-  // 2. PANDA MENU OPEN AND CLOSE
-
-  pandaButton.addEventListener("click", function () {
+  // PANDA MENU
+  pandaButton.onclick = function () {
     pandaMenu.classList.toggle("hidden");
-  });
-
-
-  // 3. CLOSE PANDA MENU AFTER SELECTING A CHAPTER
+  };
 
   pandaMenu.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
+    link.onclick = function () {
       pandaMenu.classList.add("hidden");
-    });
+    };
   });
 
-
-  // 4. REVEAL CARDS ONE AT A TIME
-
+  // MEMORY CARDS
   document.querySelectorAll(".reveal").forEach(function (card) {
-
-    card.addEventListener("click", function () {
-
+    card.onclick = function () {
       const wasOpen = card.classList.contains("open");
 
       document.querySelectorAll(".reveal").forEach(function (item) {
         item.classList.remove("open");
       });
 
-      if (!wasOpen) {
-        card.classList.add("open");
-      }
-
-    });
-
+      if (!wasOpen) card.classList.add("open");
+    };
   });
 
-
-  // 5. WORDS APPEAR AS SHE SCROLLS
-
-  function revealSections() {
-
-    const sections = document.querySelectorAll(
-      ".hero, .section"
-    );
-
-    if (!("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(function (entries) {
-
-      entries.forEach(function (entry) {
-
-        if (entry.isIntersecting) {
-          entry.target.classList.add("section-visible");
-          observer.unobserve(entry.target);
-        }
-
-      });
-
-    }, {
-      threshold: 0.12
-    });
-
-    sections.forEach(function (section) {
-
-      section.style.opacity = "0";
-      section.style.transform = "translateY(28px)";
-      section.style.transition =
-        "opacity 1s ease, transform 1s ease";
-
-      observer.observe(section);
-
-    });
-
-  }
-
-
-  // 6. OPEN THE FINAL GIFT
-
-  openGiftButton.addEventListener("click", function () {
-
-    giftMessage.classList.remove("hidden");
-
-    openGiftButton.style.display = "none";
-
-    giftMessage.scrollIntoView({
+  // FINAL GIFT
+  document.getElementById("openGift").onclick = function () {
+    document.getElementById("giftMessage").classList.remove("hidden");
+    this.style.display = "none";
+    document.getElementById("giftMessage").scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
+  };
 
-    createHearts();
+  // FEEDBACK SHARING
+  document.getElementById("sendFeedback").onclick = async function () {
+    const fields = [
+      ["How did you feel?", "feeling"],
+      ["Favourite part?", "favourite"],
+      ["What should we do together in 2027?", "together"],
+      ["Anything you want me to understand better?", "understand"]
+    ];
 
-  });
+    let message = "💌 MY THOUGHTS — OUR LITTLE WORLD ❤️\n\n";
 
+    fields.forEach(function (field) {
+      const answer = document.getElementById(field[1]).value.trim();
+      message += field[0] + "\n" + (answer || "Not answered") + "\n\n";
+    });
 
-  // 7. FLOATING HEARTS FOR THE FINAL SURPRISE
-
-  function createHearts() {
-
-    const symbols = ["♡", "♥", "✦", "💕"];
-
-    for (let i = 0; i < 18; i++) {
-
-      const heart = document.createElement("span");
-
-      heart.textContent =
-        symbols[Math.floor(Math.random() * symbols.length)];
-
-      heart.style.position = "fixed";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.bottom = "-30px";
-      heart.style.color = "#e8b6c6";
-      heart.style.fontSize = (18 + Math.random() * 18) + "px";
-      heart.style.pointerEvents = "none";
-      heart.style.zIndex = "200";
-      heart.style.transition =
-        "transform 4s ease, opacity 4s ease";
-
-      document.body.appendChild(heart);
-
-      requestAnimationFrame(function () {
-        heart.style.transform =
-          "translateY(-100vh) rotate(360deg)";
-        heart.style.opacity = "0";
-      });
-
-      setTimeout(function () {
-        heart.remove();
-      }, 4200);
-
-    }
-
-  }
-
-
-  // 8. FEEDBACK — SHARE HER ANSWERS
-
-  sendFeedbackButton.addEventListener("click", async function () {
-
-    const feeling = document.getElementById("feeling").value.trim();
-    const favourite = document.getElementById("favourite").value.trim();
-    const together = document.getElementById("together").value.trim();
-    const understand = document.getElementById("understand").value.trim();
-
-    if (!feeling && !favourite && !together && !understand) {
-      alert("Write a little something for me first ❤️");
+    if (fields.every(function (field) {
+      return !document.getElementById(field[1]).value.trim();
+    })) {
+      alert("Please write something first ❤️");
       return;
     }
 
-    const message =
-`💌 HER THOUGHTS — OUR LITTLE WORLD 🐼❤️
-
-How did you feel?
-${feeling || "Not answered"}
-
-Favourite part?
-${favourite || "Not answered"}
-
-What should we do together in 2027?
-${together || "Not answered"}
-
-Anything you want me to understand better?
-${understand || "Not answered"}
-
-Happy New Year 2027 ❤️`;
-
-    try {
-
-      if (navigator.share) {
-
-        await navigator.share({
-          title: "My thoughts for you ❤️",
-          text: message
-        });
-
-      } else {
-
-        window.location.href =
-          "https://wa.me/?text=" + encodeURIComponent(message);
-
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "My thoughts ❤️", text: message });
+      } catch (error) {
+        if (error.name !== "AbortError") alert("Please try again.");
       }
-
-    } catch (error) {
-
-      if (error.name !== "AbortError") {
-        alert("Please try sharing your answers again.");
-      }
-
+    } else {
+      window.location.href = "https://wa.me/?text=" + encodeURIComponent(message);
     }
-
-  });
+  };
 
 });
