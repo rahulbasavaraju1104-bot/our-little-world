@@ -724,3 +724,15 @@ footer p {
     scroll-behavior: auto !important;
   }
 }
+
+/* IMPORTANT VISIBILITY FIX */
+.section-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.hero.section-visible,
+.section.section-visible {
+  visibility: visible !important;
+}
+
