@@ -1,98 +1,85 @@
 
-document.addEventListener("DOMContentLoaded", function () {
-
-  const welcome = document.getElementById("welcome");
-  const main = document.getElementById("main");
-  const enterButton = document.getElementById("enterButton");
-
-  const pandaGuide = document.getElementById("pandaGuide");
-  const pandaButton = document.getElementById("pandaButton");
-  const pandaMenu = document.getElementById("pandaMenu");
-
-  // ENTER WEBSITE
-  enterButton.onclick = function () {
-    welcome.style.display = "none";
-    main.classList.remove("hidden");
-    main.style.display = "block";
-
-    // Force all chapters to be visible
-    document.querySelectorAll(".hero, .section").forEach(function (section) {
-      section.style.display = "block";
-      section.style.visibility = "visible";
-      section.style.opacity = "1";
-      section.style.transform = "none";
-    });
-
-    pandaGuide.classList.remove("hidden");
-    window.scrollTo(0, 0);
-  };
-
-  // PANDA MENU
-  pandaButton.onclick = function () {
-    pandaMenu.classList.toggle("hidden");
-  };
-
-  pandaMenu.querySelectorAll("a").forEach(function (link) {
-    link.onclick = function () {
-      pandaMenu.classList.add("hidden");
-    };
+function openScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
   });
 
-  // MEMORY CARDS
-  document.querySelectorAll(".reveal").forEach(function (card) {
-    card.onclick = function () {
-      const wasOpen = card.classList.contains("open");
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  showFloatingHearts();
+}
 
-      document.querySelectorAll(".reveal").forEach(function (item) {
-        item.classList.remove("open");
-      });
+const reasons = [
+  "Your beautiful smile.",
+  "The happiness you bring into my life.",
+  "Your lovely little habits.",
+  "The way you make me laugh.",
+  "Our childhood connection.",
+  "The memories we create together.",
+  "Your beautiful personality.",
+  "The way you make ordinary days special.",
+  "The future I dream about with you.",
+  "Simply because you are YOU. ❤️"
+];
 
-      if (!wasOpen) card.classList.add("open");
-    };
-  });
+const promises = [
+  "I promise to choose you every day.",
+  "I promise to understand your feelings.",
+  "I promise to respect you.",
+  "I promise to support your dreams.",
+  "I promise to make time for you.",
+  "I promise to communicate honestly.",
+  "I promise to appreciate you.",
+  "I promise to stand beside you.",
+  "I promise to create more memories.",
+  "I promise to learn from mistakes.",
+  "I promise to keep our friendship alive.",
+  "I promise to grow together."
+];
 
-  // FINAL GIFT
-  document.getElementById("openGift").onclick = function () {
-    document.getElementById("giftMessage").classList.remove("hidden");
-    this.style.display = "none";
-    document.getElementById("giftMessage").scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  };
+let reasonIndex = 0;
+let promiseIndex = 0;
 
-  // FEEDBACK SHARING
-  document.getElementById("sendFeedback").onclick = async function () {
-    const fields = [
-      ["How did you feel?", "feeling"],
-      ["Favourite part?", "favourite"],
-      ["What should we do together in 2027?", "together"],
-      ["Anything you want me to understand better?", "understand"]
+function nextReason() {
+  reasonIndex = (reasonIndex + 1) % reasons.length;
+
+  document.getElementById("reasonNumber").innerText =
+    "Reason " + (reasonIndex + 1) + " ❤️";
+
+  document.getElementById("reasonText").innerText =
+    reasons[reasonIndex];
+}
+
+function nextPromise() {
+  promiseIndex = (promiseIndex + 1) % promises.length;
+
+  document.getElementById("promiseNumber").innerText =
+    "Promise " + (promiseIndex + 1);
+
+  document.getElementById("promiseText").innerText =
+    promises[promiseIndex];
+}
+
+function showFloatingHearts() {
+  for (let i = 0; i < 8; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerText = ["❤️","💕","💗","✨"][
+      Math.floor(Math.random() * 4)
     ];
 
-    let message = "💌 MY THOUGHTS — OUR LITTLE WORLD ❤️\n\n";
+    heart.style.left = Math.random() * 100 + "vw";
 
-    fields.forEach(function (field) {
-      const answer = document.getElementById(field[1]).value.trim();
-      message += field[0] + "\n" + (answer || "Not answered") + "\n\n";
-    });
+    document.body.appendChild(heart);
 
-    if (fields.every(function (field) {
-      return !document.getElementById(field[1]).value.trim();
-    })) {
-      alert("Please write something first ❤️");
-      return;
-    }
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
 
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "My thoughts ❤️", text: message });
-      } catch (error) {
-        if (error.name !== "AbortError") alert("Please try again.");
-      }
-    } else {
-      window.location.href = "https://wa.me/?text=" + encodeURIComponent(message);
-    }
-  };
+function showHearts() {
+  showFloatingHearts();
 
-});
+  document.getElementById("response").innerText =
+    "You are my favourite person. ❤️🐼";
+}
