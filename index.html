@@ -2,96 +2,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Little World ❤️</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe6f0">
+<title>Our Little World ❤️</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <section class="screen active" id="welcome">
-    <div class="panda">🐼💗</div>
-    <h1>Our Little World</h1>
-    <p>A little surprise made with all my heart.</p>
-    <button onclick="openScreen('intro')">Open My Heart ❤️</button>
-  </section>
+<div class="sparkles" id="sparkles"></div>
 
-  <section class="screen" id="intro">
-    <div class="panda">🐼</div>
-    <h1>Hello, My Love!</h1>
-    <p>This little world is only for you.</p>
-    <button onclick="openScreen('story')">Let's Begin 💌</button>
-  </section>
+<!-- MUSIC -->
+<audio id="loveMusic" loop preload="none">
+  <source src="music/our-song.mp3" type="audio/mpeg">
+</audio>
 
-  <section class="screen" id="story">
-    <div class="panda">🐼❤️</div>
-    <h1>Our Beautiful Story</h1>
-    <div class="card">
-      <h2>Our Childhood</h2>
-      <p>From 3rd standard to Prathibha Karanji, our story has memories I will always treasure.</p>
-    </div>
-    <div class="card">
-      <h2>Finding Each Other Again</h2>
-      <p>We met again during our 2nd PUC final exams. What started as friendship brought our childhood feelings back.</p>
-    </div>
-    <div class="card">
-      <h2>2 October 2025 ❤️</h2>
-      <p>The day I proposed to you. A special date in our story.</p>
-    </div>
-    <div class="card">
-      <h2>Our Memories</h2>
-      <p>Every little moment together is a memory I want to keep forever.</p>
-    </div>
-    <button onclick="openScreen('reasons')">Next Surprise 🐼</button>
-  </section>
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+  🎵 Play Our Song
+</button>
 
-  <section class="screen" id="reasons">
-    <div class="panda">🐼💕</div>
-    <h1>10 Reasons I Love You</h1>
-    <div class="card">
-      <h2 id="reasonNumber">Reason 1</h2>
-      <p id="reasonText">Your beautiful smile.</p>
-      <button onclick="nextReason()">Next ❤️</button>
-    </div>
-    <button onclick="openScreen('promises')">Continue</button>
-  </section>
+<!-- WELCOME -->
+<section class="screen active" id="welcome">
+  <div class="panda">🐼💗</div>
+  <p class="small-heading">A LITTLE SURPRISE FOR YOU</p>
+  <h1>Our Little World</h1>
+  <p>Some stories are written in books. Ours is written in my heart.</p>
+  <button onclick="startStory()">Open Your Surprise ❤️</button>
+  <p class="tiny">Made with endless love, just for you.</p>
+</section>
 
-  <section class="screen" id="promises">
-    <div class="panda">🐼💖</div>
-    <h1>12 Promises for 2027</h1>
-    <div class="card">
-      <h2 id="promiseNumber">Promise 1</h2>
-      <p id="promiseText">I promise to choose you every day.</p>
-      <button onclick="nextPromise()">Next Promise 💗</button>
-    </div>
-    <button onclick="openScreen('letter')">Read My Letter</button>
-  </section>
+<!-- INTRO -->
+<section class="screen" id="intro">
+  <div class="panda">🐼</div>
+  <h1>Hello, My Love!</h1>
+  <div class="card">
+    <p>Welcome to our little world.</p>
+    <p>A place where every memory has a meaning, every smile has a story, and every moment has you.</p>
+    <p>Are you ready to travel through our story?</p>
+  </div>
+  <button onclick="openScreen('story')">Let's Begin 💌</button>
+</section>
 
-  <section class="screen" id="letter">
-    <div class="panda">🐼💌</div>
-    <h1>A Letter for You</h1>
-    <div class="card">
-      <p>My favourite person,</p>
-      <p>Thank you for coming back into my life. I don't promise a perfect relationship, but I promise to keep understanding you, caring for you and growing with you.</p>
-      <p>I want more memories, more laughter and many more New Years together.</p>
-      <h2>Forever Yours ❤️</h2>
-    </div>
-    <button onclick="openScreen('final')">One Last Surprise 🥹</button>
-  </section>
+<!-- STORY -->
+<section class="screen" id="story">
+  <div class="panda">🐼❤️</div>
+  <h1>Our Love Story</h1>
+  <p class="subtitle">A story that started long before we knew it.</p>
 
-  <section class="screen" id="final">
-    <div class="panda">🐼❤️</div>
-    <h1>Happy New Year 2027!</h1>
-    <div class="card">
-      <p>New year. New memories. New dreams.</p>
-      <h2>But the same girl I want beside me. ❤️</h2>
-      <p>Let's make 2027 our beautiful new beginning.</p>
-      <h1>I Love You!</h1>
-    </div>
-    <button onclick="showHearts()">Send Love ❤️</button>
-    <p id="response"></p>
-  </section>
+  <div class="card">
+    <span class="chapter">CHAPTER 01</span>
+    <h2>Our Childhood</h2>
+    <p>From 3rd standard, a little feeling started growing in my heart. Those childhood days and Prathibha Karanji memories will always be special to me.</p>
+  </div>
 
-  <script src="script.js"></script>
+  <div class="card">
+    <span class="chapter">CHAPTER 02</span>
+    <h2>Finding You Again</h2>
+    <p>Years passed, and life took us in different directions. But during our 2nd PUC final exams, we found each other again. Friendship brought back those childhood feelings.</p>
+  </div>
+
+  <div class="card">
+    <span class="chapter">CHAPTER 03</span>
+    <h2>2 October 2025 ❤️</h2>
+    <p>The day I proposed to you. After that beautiful wait, you accepted my love. A date that will always have a special place in my heart.</p>
+  </div>
+
+  <div class="card">
+    <span class="chapter">CHAPTER 04</span>
+    <h2>17 October 2026</h2>
+    <p>Your birthday celebration, your beautiful smile, and that special journey together. Holding your hand and having you beside me made that day unforgettable.</p>
+  </div>
+
+  <button onclick="openScreen('memories')">See Our Memories 📸</button>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="screen" id="memories">
+  <div class="panda">🐼💕</div>
+  <h1>Our Memories</h1>
+  <p>Little moments, forever memories.</p>
+
+  <div class="gallery">
+
+    <div class="photo-card">
+      <img src="images/childhood.jpg" alt="Childhood memory">
+      <h3>Our Beginning ❤️</h3>
+      <p>Where our story started.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/memory1.jpg" alt="Our memory">
+      <h3>Beautiful Moments</h3>
+      <p>Memories worth keeping.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/memory2.jpg" alt="Our memory">
+      <h3>My Happiness</h3>
+      <p>Your smile is my favourite.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/memory3.jpg" alt="Our memory">
+      <h3>Special Day</h3>
+      <p>A day close to my heart.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/favourite.jpg" alt="Favourite photo">
+      <h3>Just Us ❤️</h3>
+      <p>My favourite person.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/together.jpg" alt="Together">
+      <h3>Forever Memories</h3>
+      <p>More beautiful days ahead.</p>
+    </div>
+
+  </div>
+
+  <button onclick="openScreen('reasons')">Next Surprise 🐼</button>
+</section>
+
+<!-- REASONS -->
+<section class="screen" id="reasons">
+  <div class="panda">🐼💗</div>
+  <h1>10 Reasons I Love You</h1>
+  <p>Tap the button to discover each reason.</p>
+
+  <div class="card">
+    <span class="chapter">REASON</span>
+    <h2 id="reasonNumber">01 ❤️</h2>
+    <p id="reasonText">Your beautiful smile makes my day.</p>
+    <button onclick="nextReason()">Reveal Next 💗</button>
+  </div>
+
+  <button onclick="openScreen('promises')">Continue ❤️</button>
+</section>
+
+<!-- PROMISES -->
+<section class="screen" id="promises">
+  <div class="panda">🐼💞</div>
+  <h1>12 Promises for 2027</h1>
+  <p>My little promises to you.</p>
+
+  <div class="card">
+    <span class="chapter">MY PROMISE</span>
+    <h2 id="promiseNumber">01</h2>
+    <p id="promiseText">I promise to choose you every day.</p>
+    <button onclick="nextPromise()">Next Promise ❤️</button>
+  </div>
+
+  <button onclick="openScreen('letter')">Read My Letter 💌</button>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="screen" id="letter">
+  <div class="panda">🐼💌</div>
+  <h1>A Letter For You</h1>
+
+  <div class="card letter">
+    <p>My favourite person,</p>
+
+    <p>I don't know whether words will ever be enough to explain how much you mean to me.</p>
+
+    <p>From our childhood memories to finding each other again, I feel lucky that our paths crossed once more.</p>
+
+    <p>We may have disagreements, misunderstandings and difficult days. But I want us to keep learning, understanding and growing together.</p>
+
+    <p>I want to make more memories with you, laugh with you, support your dreams and celebrate all the little things in life.</p>
+
+    <p>Thank you for being part of my life. You are not just a memory I treasure; you are someone I want to create my future with.</p>
+
+    <h2>Forever yours ❤️</h2>
+  </div>
+
+  <button onclick="openScreen('final')">One Last Surprise 🥹</button>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final">
+  <div class="panda">🐼❤️</div>
+  <p class="small-heading">OUR NEXT CHAPTER BEGINS</p>
+  <h1>Happy New Year 2027!</h1>
+
+  <div class="card">
+    <h2>My New Beginning ❤️</h2>
+    <p>New year. New memories. New dreams.</p>
+    <p>But the same girl I want beside me through everything.</p>
+    <p>Let's make this year beautiful, together.</p>
+    <h1>I Love You!</h1>
+    <p>Welcome to another chapter of Our Little World.</p>
+  </div>
+
+  <button onclick="showHearts()">Send Me A Little Love ❤️</button>
+  <p id="response"></p>
+  <p class="tiny">Made only for you. ❤️</p>
+</section>
+
+<script src="script.js"></script>
 </body>
 </html>
